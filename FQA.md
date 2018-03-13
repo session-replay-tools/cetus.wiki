@@ -40,3 +40,15 @@ readme.md中对Cetus进行了初步的介绍，让大家了解Cetus是做什么�
 6 如果想详细地了解Cetus两个版本的使用约束，可参考“Cetus使用约束”中的Cetus使用约束说明
 
 7 “Cetus发现的MySQL xa事务问题”中的MySQL xa事务问题说明介绍了在cetus测试过程中发现的MySQL的xa事务的bug，针对该问题，可参考“Cetus辅助工具”中的Cetus xa悬挂处理工具进行处理
+
+# 2.Lvs集群部署下如何切换/维护Cetus？
+
+当利用Lvs集群部署Cetus的情况下需要对Cetus进行维护时，需要在集群中先下掉要维护的Cetus，维护后再将其加入到集群中，步骤如下：
+
+1 利用keepalived将需要维护的Cetus在Lvs集群中的权重改为0
+
+2 确认Lvs集群中需要维护的Cetus权重变为0并再无有效连接后，将该Cetus设为维护状态进行维护操作，或者需要升级版本的话可以将其kill掉进行版本升级等操作
+
+3 维护完成后，将该Cetus状态改为up，或者升级后将新版本Cetus起起来
+
+4 利用keepalived将维护完成的Cetus在Lvs集群中的权重改回原来的权重
