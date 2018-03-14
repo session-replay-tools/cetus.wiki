@@ -47,8 +47,10 @@ readme.md中对Cetus进行了初步的介绍，让大家了解Cetus是做什么�
 
 1 利用keepalived将需要维护的Cetus在Lvs集群中的权重改为0
 
-2 确认Lvs集群中需要维护的Cetus权重变为0并再无有效连接后，将该Cetus设为维护状态进行维护操作，或者需要升级版本的话可以将其kill掉进行版本升级等操作
+2 确认Lvs集群中需要维护的Cetus权重变为0后，通过管理端口将该Cetus设为维护状态（执行指令：set maintain true）
 
-3 维护完成后，将该Cetus状态改为up，或者升级后将新版本Cetus起起来
+3 在管理端口查看该Cetus的连接是否还处于事务中（执行指令：show connectionlist），确定并无处于事务中的操作(Trans字段为N)才可将其kill掉进行版本升级等维护操作
 
-4 利用keepalived将维护完成的Cetus在Lvs集群中的权重改回原来的权重
+4 维护完成后，将该Cetus状态改为up，或者将新的Cetus起起来
+
+5 利用keepalived将维护完成的Cetus在Lvs集群中的权重改回原来的权重
