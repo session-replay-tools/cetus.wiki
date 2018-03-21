@@ -4,42 +4,34 @@ readme.md中对Cetus进行了初步的介绍，让大家了解Cetus是做什么�
 
 针对详细说明
 
-1 如果是想初步了解Cetus的使用方法，可以参考“Cetus安装与使用”中
+1 如果是想快速了解Cetus的使用方法，可以参考“Cetus安装与使用”中
 
-- 1.Cetus安装说明
-- 2.Cetus快速入门
+- 1.Cetus快速入门
+- 2.Cetus安装说明
+- 3.Cetus配置文件说明
+- 4.Cetus使用约束说明
 
-2 如果是想进阶地学习如何使用Cetus，可以针对不同的版本，查看“Cetus安装与使用”中4-6的使用和管理手册
+2 如果是想进阶地学习如何使用Cetus，可以针对不同的版本，查看“Cetus安装与使用”中5-8的使用和管理手册
 
 1) 针对读写分离版本可参考
 
-- 3.Cetus读写分离版使用指南
-- 4.Cetus读写分离版管理手册
+- 5.Cetus读写分离版使用指南
+- 6.Cetus读写分离版管理手册
 
 2) 针对分库版本可参考
 
-- 5.Cetus分库(sharding)版使用指南
-- 6.Cetus分库(sharding)版管理手册
+- 7.Cetus分库(sharding)版使用指南
+- 8.Cetus分库(sharding)版管理手册
 
 其中在使用指南中会详细介绍Cetus的安装部署步骤、可实现的功能、使用注意事项和应用示例，管理手册中会详细介绍Cetus管理插件的具体使用方法，更好地帮助大家了解Cetus
 
-3 如果想打Cetus的rpm包，可参考“Cetus安装与使用”中
+3 如果想了解Cetus架构与设计，可参考“Cetus架构与设计”中的“Cetus架构和实现”
 
-- 7.Cetus rpm说明
+4 “Cetus发现的MySQL xa事务问题”中的“MySQL xa事务问题说明”介绍了在cetus测试过程中发现的MySQL的xa事务的bug，针对该问题，可参考“Cetus辅助”中的“Cetus xa悬挂处理工具”进行处理
 
-4 如果想了解Cetus如何使用改进过的mha实现高可用，可参考“Cetus安装与使用”中
+5 “Cetus辅助”中还有一些其他辅助说明，如果想了解Cetus如何使用改进过的mha实现高可用可参考“Cetus+mha高可用方案”，如果想打Cetus的rpm包可参考“Cetus rpm说明”
 
-- 8.Cetus+mha高可用方案
-
-5 如果想更深一步地了解Cetus架构与设计，可参考“Cetus架构与设计”中
-
-- 1.Cetus架构和实现
-
-- 2.Cetus测试报告
-
-6 如果想详细地了解Cetus两个版本的使用约束，可参考“Cetus使用约束”中的Cetus使用约束说明
-
-7 “Cetus发现的MySQL xa事务问题”中的MySQL xa事务问题说明介绍了在cetus测试过程中发现的MySQL的xa事务的bug，针对该问题，可参考“Cetus辅助工具”中的Cetus xa悬挂处理工具进行处理
+6 “Cetus测试”提供了我们对Cetus的测试报告
 
 # 2.Lvs集群部署下如何切换/维护Cetus？
 
