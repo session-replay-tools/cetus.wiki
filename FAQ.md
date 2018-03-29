@@ -8,20 +8,22 @@ readme.md中对Cetus进行了初步的介绍，让大家了解Cetus是做什么�
 
 - 1.Cetus快速入门
 - 2.Cetus安装说明
-- 3.Cetus配置文件说明
-- 4.Cetus使用约束说明
+- 3.Cetus读写分离版配置文件说明
+- 4.Cetus分库(sharding)版配置文件说明
+- 5.Cetus启动配置选项说明
+- 6.Cetus使用约束说明
 
 2 如果是想进阶地学习如何使用Cetus，可以针对不同的版本，查看“Cetus安装与使用”中5-8的使用和管理手册
 
 1) 针对读写分离版本可参考
 
-- 5.Cetus读写分离版使用指南
-- 6.Cetus读写分离版管理手册
+- 7.Cetus读写分离版使用指南
+- 8.Cetus读写分离版管理手册
 
 2) 针对分库版本可参考
 
-- 7.Cetus分库(sharding)版使用指南
-- 8.Cetus分库(sharding)版管理手册
+- 9.Cetus分库(sharding)版使用指南
+- 10.Cetus分库(sharding)版管理手册
 
 其中在使用指南中会详细介绍Cetus的安装部署步骤、可实现的功能、使用注意事项和应用示例，管理手册中会详细介绍Cetus管理插件的具体使用方法，更好地帮助大家了解Cetus
 
