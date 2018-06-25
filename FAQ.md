@@ -143,7 +143,7 @@ proxy的登录账号配置方法两种：1 Cetus 启动前，配置在users.json
 默认多余的连接，只要不超过最大连接数，都会放入连接池中，连接池中的连接会有生存周期；如果设置了reduce-conn参数，则会关闭多余连接。
 
 #### 26 结果集聚合这块，Cetus有什么创新点么？
-凡是不适合数据库中间件处理的SQL，一律拒绝；剩下的，结果集一般都可以线性汇合，而且利用tcp stream特性，可以尽量降低对内存的消耗。结果集如果很大，必须采用tcp stream来避免oom发生。结果集合并这一块，在开源中所得还是很领先的。
+凡是不适合数据库中间件处理的SQL，一律拒绝；剩下的，结果集一般都可以线性汇合，而且利用tcp stream特性，可以尽量降低对内存的消耗。结果集如果很大，必须采用tcp stream来避免oom发生。结果集合并这一块，在开源数据库中间件领域还是很领先的。
 
 #### 27 Cetus启动时，默认创建的连接数，可以配置么？
 可以，通过default-pool-size配置。
@@ -153,10 +153,14 @@ Cetus在连接池这块做了很多优化，为MySQL和Cetus本身的角度考�
 
 - 例如：减少后端并发连接数量
 >比如分库版本：
->>用户发送set autocommit = 0，事务1，commit，等待，事务2，commit，等待，事务3，commit>cetus映射为：
->>start transation，事务1，commit，等待，start transation 事务2，commit，等待，start transation 事务3 commit
+>
+>用户发送set autocommit = 0，事务1，commit，等待，事务2，commit，等待，事务3，commit
 
-当执行事务1的时候，一旦commit完成，酒吧后端连接放入连接池，方便复用。
+>cetus映射为：
+>
+>start transation，事务1，commit，等待，start transation 事务2，commit，等待，start transation 事务3 commit
+
+当执行事务1的时候，一旦commit完成，就把后端连接放入连接池，方便复用。
 
 - 例如：利用MySQL的local cache服务
 
@@ -184,12 +188,14 @@ default-pool-size是Cetus启动时，默认的预加载的线程池线程数量�
 #### 35 Cetus的内存管理有什么优化么？
 Cetus内存管理建议使用tcmalloc，稳定且使用完的内存会自动释放。
 
-#### 36 关于事务失败回滚 cetus 是怎么操作的？假如有3个 mysql（不考虑主从）。这3台mysql承载均等数据，比如每台mysql 都承载500W数据，这个时候update、delete的操作范围比较大，会跨越的这3台mysql上操作。假如其中一台MySQL的操作失败了，这台失败的mysql事务理应会回滚，那么其他2台mysql如何处理事务？
+#### 36 关于事务失败回滚 cetus 是怎么操作的？
+假如有3个 mysql（不考虑主从）。这3台mysql承载均等数据，比如每台mysql 都承载500W数据，这个时候update、delete的操作范围比较大，会跨越的这3台mysql上操作。假如其中一台MySQL的操作失败了，这台失败的mysql事务理应会回滚，那么其他2台mysql如何处理事务？
 
 如果都在一个事务内，有一台MySQL的操作失败了，所有参与分布式事务的操作都会回滚。
 
 #### 37 Cetus运行时候top发现sy较高，是什么原因？
-我们利用release版本，采用tcmalloc，性能跟oneproxy单线程对比了一下，性能差不多性能越高，sy越高。sy较高多数是由于网络IO开销。
+我们利用release版本，采用tcmalloc，性能跟oneproxy单线程对比了一下，性能差不多
+性能越高，sy越高。sy较高多数是由于网络IO开销。
 
 #### 38 cetus读写分离版连接池限制是总限制，还是单个实例的限制？
 单个实例的限制。
@@ -298,7 +304,7 @@ MySQL 5.7对于分布式事务的支持变得完美了，而且修复了需要�
 主从延迟影响有几个：1）如果读请求发到从库，查到的数据不是最新的。2)如果cetus配置了主从延迟达到阈值，读请求就发到主库，那么主库会承担所有的读流量。3）如果延迟的时候主库挂了，mha做切换前需要先把数据追平。
 
 #### 67 Cetus用什么语言开发的，Python？
-Cetus使用C开发的，辅助脚本有些事Python。
+Cetus使用C开发的，辅助脚本有些是Python。
 
 #### 68 plugins/proxy/proxy-plugin.c:160, con:0x17faa00 read query result timeout, sql:SELECT   这个需要延长哪个超时？
 尝试修改下proxy-read-timeout参数。
@@ -392,7 +398,7 @@ cetus这个方案 可以，详见文档：[cetus + mha高可用方案
 
 #### 87 连接不上Cetus的proxy端口，原因是什么？
 报错信息：
-> ERROR 1045 (28000): Accewss denied for user jack@192.168.1.162:35661 (using password: YES)
+> ERROR 1045 (28000): Access denied for user jack@192.168.1.162:35661 (using password: YES)
 
 排查时，在Cetus所在机器上，使用相同的账号直连MySQL，确保该账号已经在MySQL端授权。授权没问题，检查下users.json文件中是否配置正确。
 
@@ -406,7 +412,8 @@ cetus这个方案 可以，详见文档：[cetus + mha高可用方案
 连接池 肯定是标配，cetus是有的，而且做了一些优化。连接池目的主要有这几点：1 对DB屏蔽 客户端连接数的波动，使得DB连接数小于客户连接数（连接复用）且维稳在一定的数量上 ，保证DB性能稳定；2 减少与DB新建连接时TCP握手造成的耗时 等等。
 
 #### 91 cetus稳定性怎么样啊？性能怎么样啊？
-github上面有测试文档，稳定性如何，可以利用tcpcopy进行流量复制来检验：https://github.com/session-replay-tools/mysql-replay-module。
+github上面有测试文档，稳定性如何，可以利用tcpcopy进行流量复制来检验：
+https://github.com/session-replay-tools/mysql-replay-module。
 
 #### 92 启动Cetus的时候已经配置了default_username，但是还提示没有配置，，什么原因？
 报错信息：
