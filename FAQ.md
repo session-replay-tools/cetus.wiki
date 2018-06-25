@@ -52,7 +52,7 @@ Cetus的文档会不断完善，更方便大家快速的学习、部署、维护
 5 利用keepalived将维护完成的Cetus在Lvs集群中的权重改回原来的权重
 
 #### 3 Cetus自身的高可用方案，乐得目前使用的是什么？
-Cetus资深的高可用，目前乐得主要使用的是LVS。
+Cetus自身的高可用，目前线上主要使用的是LVS。
 
 #### 4 如果有无法识别的SQL，Cetus直接转发还是报错？
 读写分离版本，无法识别的SQL直接发到主库；分库版本，直接报错。
@@ -110,6 +110,7 @@ MySQL端的 max_connections 和 max_user_connections 需要根据 业务最大�
 
 #### 18 启动Cetus遇到如下问题，如何解决？
 > [root@node3 cetus]# /opt/app/cetus/libexec/cetus --defaults-file=/opt/app/cetus/conf/proxy.conf --conf-dir=/opt/app/cetus/conf 
+> 
 > /opt/app/cetus/libexec/cetus: error while loading shared libraries: libmysql-chassis.so: cannot open shared object file: No such file or directory
 
 启动Cetus时候，需要使用`bin/cetus`脚本来启动，正确启动命令如下：
@@ -172,7 +173,7 @@ keeplive是Cetus的一个配置参数，配置该参数为true时候，Cetus崩�
 default-pool-size是Cetus启动时，默认的预加载的线程池线程数量；max-pool-size是线程池最大允许的线程数量。默认情况下max-pool-size是default-pool-size 的两倍大小。
 
 #### 32 mha只需要在master安装么？还是每台机器都要安装？
-mha的话，在master和node主机节点分别安装，可以参考文档[cetus + mha高可用方案](https://github.com/Lede-Inc/cetus/blob/master/doc/cetus-mha.md)。
+在master和node主机节点分别安装，可以参考文档[cetus + mha高可用方案](https://github.com/Lede-Inc/cetus/blob/master/doc/cetus-mha.md)。
 
 #### 33 Cetus的xa悬挂处理工具，什么时候用？
 如果只用到了 读写分离版本的话，不需要这个工具；如果使用了sharding版本的分库功能，需要使用这个工具。
