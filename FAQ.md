@@ -455,3 +455,18 @@ Cetus与后端DB是通过MySQL协议交互的，协议一样，都支持。
 
 #### 101 Cetus的分布式事务，怎么实现的？
 使用的是mysql的xa机制，用户发送普通的sql语句，我们转换成xa语句，对用户透明。
+
+#### 102 Cetus中时间相关的变量的单位都是什么？
+| 参数      |    含义 |    单位 |
+| :--------: | :--------:| :--------:|
+| max-alive-time  | 后端连接最大存活时间 | 秒 |
+| slave-delay-down     |   从库延迟超过该值，状态将被设置为DOWN | 秒 |
+| slave-delay-recover      |  从库延迟少于该值，状态将恢复为UP | 秒 |
+| default-query-cache-timeout      |   设置query cache的默认超时时间 | 毫秒 |
+| default-client-idle-timeout      |   客户端最大空闲时间 | 毫秒 |
+| long-query-time      |   慢查询记录阈值 | 毫秒 |
+| proxy-connect-timeout      |   连接超时 | 秒 |
+| proxy-read-timeout      |   读超时 | 秒 |
+| proxy-write-timeout      |   写超时 | 秒 |
+
+各个参数的相关说明，可以详见[启动配置选项](https://github.com/Lede-Inc/cetus/blob/master/doc/cetus-configuration.md)文档。
