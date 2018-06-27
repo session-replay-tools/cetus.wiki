@@ -526,3 +526,13 @@ Cetus与后端DB是通过MySQL协议交互的，协议一样，都支持。
 
 #### 109 分片版数据导入必须指定字段名吗？
 是的，否则cetus不方便判断。
+
+### 110 对表的分片规则，pkey是INT类型，如果是hash方式,  是取模的方式吗，比如ID%NUM?
+是的，取模。分片键的类型如果是string类型的话，会有相应的方法，转换成int64，再取模。
+
+#### 111 set global sql_mode 会对所有分片有效吗？
+set global指令对于中间件，目前是不支持的，如果cetus访问的后端连接切换到其它后端连接，就需要补充上set指令，对连接高效共享使用是不利的。
+
+#### 112 tcpdump抓包命令一般是什么？
+> tcpdump -i any tcp and port cetus端口号 or mysql端口号 -s 0 -w mysql.pcap
+
