@@ -470,3 +470,56 @@ Cetus与后端DB是通过MySQL协议交互的，协议一样，都支持。
 | proxy-write-timeout      |   写超时 | 秒 |
 
 各个参数的相关说明，可以详见[启动配置选项](https://github.com/Lede-Inc/cetus/blob/master/doc/cetus-configuration.md)文档。
+
+#### 103 Cetus配置了`group-replication-mode=1`，但是MGR集群主节点故障，Cetus没有检测出来，日志没有特别报错，是什么原因？
+日志如下：
+> 2018-06-26 11:15:19: (message) starting cetus 1.0.0
+>
+> 2018-06-26 11:15:19: (message) glib version: 2.28.8
+>
+> 2018-06-26 11:15:19: (message) libevent version: 1.4.13-stable
+>
+> 2018-06-26 11:15:19: (message) config dir: /usr/local/cetus/conf
+>
+> 2018-06-26 11:15:19: (message) read 3 users
+>
+> 2018-06-26 11:15:19: (message) src/cetus-master/src/chassis-unix-daemon.c:127: [angel] we try to keep PID=11635 alive, nprocs:0
+>
+> 2018-06-26 11:15:19: (message) plugin proxy 1.0.0 started
+>
+> 2018-06-26 11:15:19: (message) plugin admin 1.0.0 started
+>
+> 2018-06-26 11:15:19: (message) set default pool size:20
+>
+> 2018-06-26 11:15:19: (message) set max pool size:300
+>
+> 2018-06-26 11:15:19: (message) set max resp len:2097152
+>
+> 2018-06-26 11:15:19: (message) set max alive time:3600
+>
+> 2018-06-26 11:15:19: (message) src/cetus-master/src/mysql-proxy-cli.c:572:set merged output size:8192
+>
+> 2018-06-26 11:15:19: (message) src/cetus-master/src/mysql-proxy-cli.c:575:set max header size:65536
+>
+> 2018-06-26 11:15:19: (message) set client_found_rows false
+>
+> 2018-06-26 11:15:19: (message) src/cetus-master/src/mysql-proxy-cli.c:589:xa_log_detailed false
+>
+> 2018-06-26 11:15:19: (message) monitor thread is disabled
+
+日志中显示，监控线程被禁用了。如果监控线程被禁用，就不会监控MGR的node的变化。检查下，配置文件中是否配置了disable-threads=true。如果配置了该参数，去掉该参数，重启Cetus即可。
+
+#### 104 单点全局表的作用是什么？
+单点全局表，当时是为了规避有些表频繁修改，防止分布式事务过于频繁。
+
+#### 105 能直接在cetus上建表吗？
+可以的，cetus在各个分片都会执行建表语句
+
+#### 106 没在sharding.json配置的是不是就是全局表？
+是的。
+
+#### 107 什么是全局表？
+全局表的意思是指这个表在每一个group都有一份数据一样的表，全局表数据的插入和更新，是通过分布式事务保证的。
+
+#### 108 只有少数的表需要join,建表默认为single_table，会不会更好？建表都默认为全局表，数据会不会太冗余了？
+这个要看具体的业务场景。有些业务是join需求比较多，或者是无法确定某些表是否以后都不需要join，那么默认全局表比较好。如果表插入，更新不频繁，做成全局表也无妨。
