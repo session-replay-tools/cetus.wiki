@@ -536,3 +536,20 @@ set global指令对于中间件，目前是不支持的，如果cetus访问的�
 #### 112 tcpdump抓包命令一般是什么？
 > tcpdump -i any tcp and port cetus端口号 or mysql端口号 -s 0 -w mysql.pcap
 
+#### 113 cetus+MGR时，发现MGR集群状态都正确，但是cetus上DB的状态均是deleted，大概率什么原因？
+
+cetus机器上，无法解析MGR集群中的各个节点的域名。
+
+#### 114 cetus+MGR部署时，需要注意哪些？
+
+1 default-username要有performance_schema表的权限;
+
+2 cetus中药配置好MGR各个节点的域名解析。
+
+#### 115 cetus分库版能支持多层架构不？ cetus后端依然是cetus？
+
+都是标准的MySQL协议，应该是支持的
+
+#### 116 什么情况会导致cetus：network-conn-pool-wrap.c:82:the server decided to close the connection
+
+这个日志说明，是DB主动断开了连接。
