@@ -553,3 +553,7 @@ cetus机器上，无法解析MGR集群中的各个节点的域名。
 #### 116 什么情况会导致cetus：network-conn-pool-wrap.c:82:the server decided to close the connection
 
 这个日志说明，是DB主动断开了连接。
+
+#### 117 default-pool-size最小值可以配置成多少？
+该值最小只能配置成10，如果配置小于10，则实际默认成10。
+
